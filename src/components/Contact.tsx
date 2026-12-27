@@ -78,7 +78,16 @@ export default function Contact() {
         const res = await fetch(SITE.contactFormEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ ...values, _subject: `New website inquiry — ${values.service}` }),
+          body: JSON.stringify({
+            name: values.name.trim(),
+            contact: values.contact.trim(),
+            vehicle: values.vehicle.trim(),
+            service: values.service,
+            message: values.message.trim(),
+            // If they gave an email, "Reply" in your inbox goes straight to them.
+            ...(/@/.test(values.contact) ? { email: values.contact.trim() } : {}),
+            _subject: `New website inquiry — ${values.service}`,
+          }),
         });
         if (!res.ok) throw new Error(String(res.status));
         setStatus({ kind: 'sent' });

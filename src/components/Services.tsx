@@ -3,12 +3,15 @@ import Reveal from './Reveal';
 import {
   ADDONS,
   ALL_PACKAGES,
+  CERAMIC_COATINGS,
   EXTERIOR_PACKAGES,
   FULL_DETAILS,
   INTERIOR_PACKAGES,
   MAINTENANCE,
   MAINTENANCE_PLANS,
   MAINTENANCE_PLAN_NOTE,
+  PAINT_CORRECTION,
+  PAINT_NOTE,
   PRICING_NOTE,
   RESULTS_NOTE,
   type ServicePackage,
@@ -228,6 +231,35 @@ export default function Services() {
           </Reveal>
           <div className="grid gap-6 md:grid-cols-2">
             {EXTERIOR_PACKAGES.map((p, i) => (
+              <Reveal key={p.id} delay={i * 100}>
+                <CompactCard pkg={p} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        {/* Paint correction */}
+        <div className="mt-16">
+          <Reveal>
+            <GroupHeading>Paint correction</GroupHeading>
+          </Reveal>
+          <div className="grid gap-6 md:grid-cols-2">
+            {PAINT_CORRECTION.map((p, i) => (
+              <Reveal key={p.id} delay={i * 100}>
+                <CompactCard pkg={p} />
+              </Reveal>
+            ))}
+          </div>
+          <p className="mt-4 text-sm leading-relaxed text-silver">{PAINT_NOTE}</p>
+        </div>
+
+        {/* Ceramic coating */}
+        <div className="mt-16">
+          <Reveal>
+            <GroupHeading>Ceramic coating packages</GroupHeading>
+          </Reveal>
+          <div className="grid gap-6 md:grid-cols-2">
+            {CERAMIC_COATINGS.map((p, i) => (
               <Reveal key={p.id} delay={i * 100}>
                 <CompactCard pkg={p} />
               </Reveal>

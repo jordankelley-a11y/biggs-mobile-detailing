@@ -124,7 +124,7 @@ export const SITE = {
    *  If neither is set, the form validates but tells the visitor it isn't connected yet
    *  and points them to booking/phone — it never pretends a message was sent.
    */
-  contactFormEndpoint: '',
+  contactFormEndpoint: 'https://formspree.io/f/xoeekvle',
 
   // -------------------------------------------------------------------- SEO
   seo: {
@@ -328,6 +328,66 @@ export const EXTERIOR_PACKAGES: ServicePackage[] = [
   },
 ];
 
+/** PAINT CORRECTION — sold on its own (the ceramic coating packages below already include a 2-step polish). */
+export const PAINT_CORRECTION: ServicePackage[] = [
+  {
+    id: 'paint-correction-1-step',
+    name: '1-STEP PAINT CORRECTION',
+    description: 'A single-stage machine polish to improve the gloss and clarity of your paint.',
+    prices: sizes('$350', '$450', '$550'),
+    groups: [
+      {
+        items: ['Single-stage machine polish', 'Improves gloss and reduces light swirl marks and surface imperfections'],
+      },
+    ],
+    buttonLabel: 'BOOK 1-STEP CORRECTION',
+    bookingUrl: '',
+  },
+  {
+    id: 'paint-correction-2-step',
+    name: '2-STEP PAINT CORRECTION',
+    description: 'A more thorough two-stage polish for paint that needs deeper correction.',
+    prices: sizes('$650', '$750', '$850'),
+    groups: [
+      {
+        items: ['Two-stage machine polish', 'Reduces swirl marks and surface imperfections for a clearer, glossier finish'],
+      },
+    ],
+    buttonLabel: 'BOOK 2-STEP CORRECTION',
+    bookingUrl: '',
+  },
+];
+
+/** CERAMIC COATING — full packages: prep + 2-step polish + coating. */
+export const CERAMIC_COATINGS: ServicePackage[] = [
+  {
+    id: 'ceramic-coating-2-year',
+    name: '2-YEAR CERAMIC COATING',
+    description: 'A complete paint protection package: full prep, a 2-step polish, and a 2-year ceramic coating.',
+    prices: sizes('$799', '$899', '$1,099'),
+    groups: [
+      {
+        items: ['Wash', 'Decontamination', 'Paint prep', '2-step polish', '2-year ceramic coating'],
+      },
+    ],
+    buttonLabel: 'BOOK 2-YEAR COATING',
+    bookingUrl: '',
+  },
+  {
+    id: 'ceramic-coating-5-year',
+    name: '5-YEAR CERAMIC COATING',
+    description: 'Our longest-lasting paint protection package: full prep, a 2-step polish, and a 5-year ceramic coating.',
+    prices: sizes('$1,299', '$1,399', '$1,499'),
+    groups: [
+      {
+        items: ['Wash', 'Decontamination', 'Paint prep', '2-step polish', '5-year ceramic coating'],
+      },
+    ],
+    buttonLabel: 'BOOK 5-YEAR COATING',
+    bookingUrl: '',
+  },
+];
+
 /**
  * MAINTENANCE — "Starting at $70". Per-vehicle-size prices are not set yet:
  * once confirmed, add `prices: sizes('$70', '$__', '$__')` and they'll appear automatically.
@@ -375,11 +435,20 @@ export const ADDONS: AddOn[] = [
 ];
 
 /** Every package, in menu order (used by the contact form's service list). */
-export const ALL_PACKAGES: ServicePackage[] = [...FULL_DETAILS, ...INTERIOR_PACKAGES, ...EXTERIOR_PACKAGES, MAINTENANCE];
+export const ALL_PACKAGES: ServicePackage[] = [
+  ...FULL_DETAILS,
+  ...INTERIOR_PACKAGES,
+  ...EXTERIOR_PACKAGES,
+  ...PAINT_CORRECTION,
+  ...CERAMIC_COATINGS,
+  MAINTENANCE,
+];
 
 /** Shown under the menu. Edit freely. */
 export const PRICING_NOTE =
   'All prices are starting prices. Final pricing depends on vehicle size and condition.';
+export const PAINT_NOTE =
+  'Paint correction improves the appearance of your paint. Results depend on the paint’s condition, and deeper scratches may not be fully removed.';
 export const RESULTS_NOTE =
   'Services such as stain treatment, pet hair removal, and shampooing are performed where needed and suitable. Results depend on the vehicle’s condition and are not guaranteed.';
 
