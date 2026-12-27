@@ -49,7 +49,7 @@ export default function Header({ onMenuChange }: HeaderProps) {
       }`}
     >
       <div className="container-page flex h-16 items-center justify-between">
-        <a href="#home" onClick={close} className="flex flex-col leading-none" aria-label={`${SITE.name} — home`}>
+        <a href="#home" onClick={close} className="flex min-h-[44px] flex-col justify-center leading-none" aria-label={`${SITE.name} — home`}>
           <span className="text-xl font-black tracking-[0.12em] sm:hidden">{SITE.shortName}</span>
           <span className="text-[0.62rem] font-semibold tracking-[0.3em] text-silver sm:hidden">MOBILE DETAILING</span>
           <span className="hidden text-sm font-black tracking-[0.2em] sm:inline">BIGGS MOBILE DETAILING</span>

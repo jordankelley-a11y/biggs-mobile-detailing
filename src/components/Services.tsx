@@ -75,6 +75,16 @@ function Action({ pkg, className = '' }: { pkg: ServicePackage; className?: stri
   );
 }
 
+/** Quick-jump buttons shown on phones and tablets. */
+const JUMPS = [
+  { label: 'Full detail', href: '#full-details' },
+  { label: 'Interior', href: '#interior-packages' },
+  { label: 'Exterior', href: '#exterior-packages' },
+  { label: 'Paint correction', href: '#paint-correction' },
+  { label: 'Ceramic coating', href: '#ceramic-coating' },
+  { label: 'Maintenance', href: '#maintenance' },
+];
+
 const startingOf = (pkg: ServicePackage) => pkg.startingPrice ?? pkg.prices?.[0]?.price ?? '';
 
 /** Large card for the two full-detail packages. */
@@ -97,7 +107,19 @@ function FeaturedCard({ pkg }: { pkg: ServicePackage }) {
         <PriceRows pkg={pkg} big />
       </div>
 
-      <div className="mt-8 border-t border-line pt-7">
+      {/* Phones: collapsed so the page stays short. Large screens: always open. */}
+      <details className="group mt-8 border-t border-line pt-4 lg:hidden">
+        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-[0.18em] [&::-webkit-details-marker]:hidden">
+          What’s included
+          <span aria-hidden="true" className="text-lg leading-none transition-transform group-open:rotate-45">
+            +
+          </span>
+        </summary>
+        <div className="pb-2 pt-4">
+          <IncludeList pkg={pkg} compact />
+        </div>
+      </details>
+      <div className="mt-8 hidden border-t border-line pt-7 lg:block">
         <IncludeList pkg={pkg} />
       </div>
 
@@ -158,8 +180,28 @@ export default function Services() {
           </p>
         </Reveal>
 
+
+        {/* Quick links (phones and tablets) */}
+        <nav
+          aria-label="Jump to a service type"
+          className="sticky top-[64px] z-30 -mx-5 mt-8 border-y border-line bg-ink/95 px-5 backdrop-blur sm:-mx-8 sm:px-8 lg:hidden"
+        >
+          <ul className="flex gap-2 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {JUMPS.map((j) => (
+              <li key={j.href} className="flex-none">
+                <a
+                  href={j.href}
+                  className="inline-flex min-h-[44px] items-center border border-line px-4 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-white/90 hover:border-white"
+                >
+                  {j.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         {/* Full details */}
-        <div className="mt-12 grid gap-6 lg:grid-cols-2 lg:items-stretch lg:gap-8">
+        <div id="full-details" className="mt-8 grid scroll-mt-20 lg:mt-12 lg:grid-cols-2 lg:items-stretch lg:gap-8">
           {FULL_DETAILS.map((pkg, i) => (
             <Reveal key={pkg.id} delay={i * 120} className="flex">
               <FeaturedCard pkg={pkg} />
@@ -168,7 +210,7 @@ export default function Services() {
         </div>
 
         {/* Compare */}
-        <Reveal className="mt-20">
+        <Reveal className="mt-14 sm:mt-20">
           <GroupHeading>Compare our services</GroupHeading>
           <table className="w-full border-collapse text-left text-sm">
             <caption className="sr-only">Starting prices by vehicle type</caption>
@@ -211,7 +253,7 @@ export default function Services() {
         </Reveal>
 
         {/* Interior */}
-        <div className="mt-20">
+        <div id="interior-packages" className="mt-14 scroll-mt-20 sm:mt-20">
           <Reveal>
             <GroupHeading>Interior detail packages</GroupHeading>
           </Reveal>
@@ -225,7 +267,7 @@ export default function Services() {
         </div>
 
         {/* Exterior */}
-        <div className="mt-16">
+        <div id="exterior-packages" className="mt-12 scroll-mt-20 sm:mt-16">
           <Reveal>
             <GroupHeading>Exterior detail packages</GroupHeading>
           </Reveal>
@@ -239,7 +281,7 @@ export default function Services() {
         </div>
 
         {/* Paint correction */}
-        <div className="mt-16">
+        <div id="paint-correction" className="mt-12 scroll-mt-20 sm:mt-16">
           <Reveal>
             <GroupHeading>Paint correction</GroupHeading>
           </Reveal>
@@ -254,7 +296,7 @@ export default function Services() {
         </div>
 
         {/* Ceramic coating */}
-        <div className="mt-16">
+        <div id="ceramic-coating" className="mt-12 scroll-mt-20 sm:mt-16">
           <Reveal>
             <GroupHeading>Ceramic coating packages</GroupHeading>
           </Reveal>
@@ -268,7 +310,7 @@ export default function Services() {
         </div>
 
         {/* Maintenance */}
-        <div className="mt-16">
+        <div id="maintenance" className="mt-12 scroll-mt-20 sm:mt-16">
           <Reveal>
             <GroupHeading>Maintenance</GroupHeading>
             <article aria-labelledby={`${MAINTENANCE.id}-name`} className="grid gap-8 border border-line bg-charcoal p-6 sm:p-10 lg:grid-cols-2 lg:gap-14">

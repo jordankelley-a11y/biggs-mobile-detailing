@@ -24,10 +24,15 @@ export default function Reviews() {
         </Reveal>
 
         {hasReviews ? (
-          <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <>
+          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-silver md:hidden">Swipe to read more →</p>
+          <ul
+            aria-label="Customer reviews"
+            className="-mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 md:mx-0 md:mt-12 md:grid md:snap-none md:grid-cols-2 md:gap-6 md:overflow-visible md:p-0 lg:grid-cols-3"
+          >
             {REVIEWS.map((r) => (
-              <li key={`${r.name}-${r.quote.slice(0, 24)}`}>
-                <figure className="flex h-full flex-col border border-line bg-charcoal p-8">
+              <li key={`${r.name}-${r.quote.slice(0, 24)}`} className="w-[85%] flex-none snap-center md:w-auto">
+                <figure className="flex h-full flex-col border border-line bg-charcoal p-6 sm:p-8">
                   {r.rating ? (
                     <p className="mb-4 text-sm tracking-widest text-white" aria-label={`${r.rating} out of 5 stars`}>
                       {'★'.repeat(r.rating)}
@@ -43,6 +48,7 @@ export default function Reviews() {
               </li>
             ))}
           </ul>
+          </>
         ) : (
           <div className="mt-12 border border-dashed border-line bg-charcoal p-8 text-center sm:p-14">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-silver">Placeholder — no reviews added yet</p>

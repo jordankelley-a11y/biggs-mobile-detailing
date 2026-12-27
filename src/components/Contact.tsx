@@ -150,7 +150,7 @@ export default function Contact() {
               <dt className="eyebrow">Phone</dt>
               <dd className="mt-1">
                 {phoneHref ? (
-                  <a href={phoneHref} className="text-white underline-offset-4 hover:underline">
+                  <a href={phoneHref} className="inline-flex min-h-[44px] items-center text-white underline-offset-4 hover:underline">
                     {SITE.phone}
                   </a>
                 ) : (
@@ -162,7 +162,7 @@ export default function Contact() {
               <dt className="eyebrow">Follow</dt>
               <dd className="mt-1 flex gap-6">
                 {isConfigured(SITE.instagramUrl) ? (
-                  <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-white underline-offset-4 hover:underline">
+                  <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-white underline-offset-4 hover:underline">
                     Instagram<span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : (

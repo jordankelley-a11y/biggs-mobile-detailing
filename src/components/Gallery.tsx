@@ -52,6 +52,18 @@ export default function Gallery() {
     return () => document.removeEventListener('keydown', onKey);
   }, [active, step]);
 
+  // Swipe left / right in the photo viewer on phones.
+  const touchX = useRef<number | null>(null);
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchX.current = e.touches[0]?.clientX ?? null;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchX.current === null) return;
+    const dx = (e.changedTouches[0]?.clientX ?? touchX.current) - touchX.current;
+    touchX.current = null;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+  };
+
   const item = active !== null ? GALLERY[active] : null;
 
   return (
@@ -64,7 +76,7 @@ export default function Gallery() {
           </h2>
         </Reveal>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        <ul className="mt-10 grid grid-cols-2 gap-2 sm:mt-12 sm:gap-4 lg:grid-cols-3 lg:gap-5">
           {GALLERY.slice(0, showAll ? GALLERY.length : INITIAL_COUNT).map((g, i) => (
             <li key={g.src}>
               <Reveal delay={(i % 3) * 90}>
@@ -83,12 +95,12 @@ export default function Gallery() {
                     decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
-                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-black/65 px-4 py-3">
+                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-black/65 px-2.5 py-2 sm:px-4 sm:py-3">
                     <span>
-                      <span className="block text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-silver">{g.category}</span>
-                      <span className="block text-sm font-bold uppercase tracking-wide">{g.title}</span>
+                      <span className="hidden text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-silver sm:block">{g.category}</span>
+                      <span className="block text-[0.7rem] font-bold uppercase leading-tight tracking-wide sm:text-sm">{g.title}</span>
                     </span>
-                    {g.beforeSrc ? <span className="text-[0.65rem] font-semibold uppercase tracking-widest text-silver">Before / After</span> : null}
+                    {g.beforeSrc ? <span className="hidden text-[0.65rem] font-semibold uppercase tracking-widest text-silver sm:block">Before / After</span> : null}
                   </span>
                   {g.isSample ? (
                     <span className="absolute left-3 top-3 bg-black/80 px-2 py-1 text-[0.6rem] font-bold uppercase tracking-[0.2em] text-white">
@@ -113,6 +125,8 @@ export default function Gallery() {
       <dialog
         ref={dialogRef}
         onClose={onClosed}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
         onClick={(e) => {
           if (e.target === e.currentTarget) close(); // click on the dark backdrop
         }}
