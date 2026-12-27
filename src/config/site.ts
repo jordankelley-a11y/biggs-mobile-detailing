@@ -103,7 +103,7 @@ export const SITE = {
    * Every "BOOK YOUR DETAIL" button on the site uses this one value.
    * Set to the BIGGS Square booking page (the services list).
    */
-  squareBookingUrl: 'https://book.squareup.com/appointments/oegmv8fd8z77i6/location/LV6J2J74H2605/services',
+  squareBookingUrl: 'https://biggs-detailing.square.site/',
 
   // ------------------------------------------------------- Contact + social
   /** Format however you like, e.g. "(806) 555-0123". */
