@@ -76,7 +76,7 @@ export interface GalleryItem {
 export interface Review {
   quote: string; // the customer's real words
   name: string; // real customer name (or first name + initial, with their OK)
-  detail?: string; // e.g. "Ultimate Reset" or "Google review"
+  detail?: string; // e.g. "Tier 2 Full Detail" or "Google review"
   rating?: 1 | 2 | 3 | 4 | 5; // only add if the review really has a star rating
 }
 
@@ -170,11 +170,11 @@ const sizes = (sedan: string, suv: string, truck: string): PriceRow[] => [
  * Every package's `bookingUrl` is optional: leave '' to use the main Square link.
  */
 
-/** FULL DETAILS — shown large at the top. Ultimate Reset is the featured premium package. */
+/** FULL DETAILS — shown large at the top. Tier 2 Full Detail is the featured premium package. */
 export const FULL_DETAILS: ServicePackage[] = [
   {
     id: 'ultimate-refresh',
-    name: 'ULTIMATE REFRESH',
+    name: 'TIER 1 FULL DETAIL',
     description:
       "A thorough interior and exterior detail designed to restore your vehicle's clean, fresh appearance.",
     prices: sizes('$200', '$225', '$250'),
@@ -196,12 +196,12 @@ export const FULL_DETAILS: ServicePackage[] = [
         items: ['Hand wash', 'Wheel and tire cleaning', 'Exterior glass cleaning', 'Cleaning of door jambs', 'Wax protection', 'Tire dressing'],
       },
     ],
-    buttonLabel: 'BOOK ULTIMATE REFRESH',
+    buttonLabel: 'BOOK TIER 1 FULL DETAIL',
     bookingUrl: '',
   },
   {
     id: 'ultimate-reset',
-    name: 'ULTIMATE RESET',
+    name: 'TIER 2 FULL DETAIL',
     description:
       'Our premium full detail for vehicles needing deeper interior cleaning and enhanced exterior protection.',
     prices: sizes('$275', '$325', '$350'),
@@ -235,7 +235,7 @@ export const FULL_DETAILS: ServicePackage[] = [
         ],
       },
     ],
-    buttonLabel: 'BOOK ULTIMATE RESET',
+    buttonLabel: 'BOOK TIER 2 FULL DETAIL',
     featured: true,
     bookingUrl: '',
   },
@@ -245,7 +245,7 @@ export const FULL_DETAILS: ServicePackage[] = [
 export const INTERIOR_PACKAGES: ServicePackage[] = [
   {
     id: 'interior-refresh',
-    name: 'INTERIOR REFRESH',
+    name: 'TIER 1 INTERIOR',
     description: 'A thorough interior cleaning for vehicles that need a fresh, clean appearance.',
     prices: sizes('$125', '$145', '$165'),
     groups: [
@@ -261,12 +261,12 @@ export const INTERIOR_PACKAGES: ServicePackage[] = [
         ],
       },
     ],
-    buttonLabel: 'BOOK INTERIOR REFRESH',
+    buttonLabel: 'BOOK TIER 1 INTERIOR',
     bookingUrl: '',
   },
   {
     id: 'interior-reset',
-    name: 'INTERIOR RESET',
+    name: 'TIER 2 INTERIOR',
     description: 'A deeper interior detail designed to address accumulated dirt and grime and refresh the cabin.',
     prices: sizes('$165', '$185', '$210'),
     groups: [
@@ -284,7 +284,7 @@ export const INTERIOR_PACKAGES: ServicePackage[] = [
         ],
       },
     ],
-    buttonLabel: 'BOOK INTERIOR RESET',
+    buttonLabel: 'BOOK TIER 2 INTERIOR',
     bookingUrl: '',
   },
 ];
@@ -293,7 +293,7 @@ export const INTERIOR_PACKAGES: ServicePackage[] = [
 export const EXTERIOR_PACKAGES: ServicePackage[] = [
   {
     id: 'exterior-refresh',
-    name: 'EXTERIOR REFRESH',
+    name: 'TIER 1 EXTERIOR',
     description: 'A professional exterior cleaning with wax protection to keep your vehicle looking clean and glossy.',
     prices: sizes('$85', '$100', '$115'),
     groups: [
@@ -301,12 +301,12 @@ export const EXTERIOR_PACKAGES: ServicePackage[] = [
         items: ['Exterior hand wash', 'Wheel and tire cleaning', 'Exterior glass cleaning', 'Cleaning of door jambs', 'Wax protection', 'Tire dressing'],
       },
     ],
-    buttonLabel: 'BOOK EXTERIOR REFRESH',
+    buttonLabel: 'BOOK TIER 1 EXTERIOR',
     bookingUrl: '',
   },
   {
     id: 'exterior-reset',
-    name: 'EXTERIOR RESET',
+    name: 'TIER 2 EXTERIOR',
     description: 'A more thorough exterior service with paint decontamination and extended protection.',
     prices: sizes('$175', '$200', '$225'),
     groups: [
@@ -323,7 +323,7 @@ export const EXTERIOR_PACKAGES: ServicePackage[] = [
         ],
       },
     ],
-    buttonLabel: 'BOOK EXTERIOR RESET',
+    buttonLabel: 'BOOK TIER 2 EXTERIOR',
     bookingUrl: '',
   },
 ];

@@ -176,7 +176,7 @@ export default function Services() {
             Detailing that goes beyond the surface.
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-silver sm:text-lg">
-            Whether your vehicle needs a refresh or a deeper reset, we bring professional detailing directly to you.
+            Choose Tier 1 for a thorough refresh or Tier 2 for a deeper reset. Either way, we bring professional detailing directly to you.
           </p>
         </Reveal>
 
